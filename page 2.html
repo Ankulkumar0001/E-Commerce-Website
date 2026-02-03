@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casual Category - SHOP.CO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="index.css">
+     <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Custom CSS to match the design */
+        :root {
+            --shopco-black: #000000;
+            --shopco-gray: #f0f0f0;
+            --shopco-red: #ff0000;
+            --shopco-white: #ffffff;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+        }
+
+        /* Top Banner Style */
+        .top-banner {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            font-size: 0.8rem;
+        }
+
+        /* Navbar Customization */
+        .navbar-brand, .nav-link {
+            color: var(--shopco-black) !important;
+            font-weight: 500;
+        }
+
+        /* Search Bar Customization */
+        .search-input {
+            border-radius: 20px;
+            background-color: var(--shopco-gray);
+            border: none;
+            padding-left: 30px; /* Space for the icon */
+        }
+
+        /* Main Category Heading */
+        .category-heading {
+            font-weight: 700;
+            font-size: 2.5rem;
+        }
+
+        /* Filter Section Styling */
+        .filter-card {
+            border: none;
+            padding: 0;
+        }
+        .filter-header {
+            cursor: pointer;
+            padding: 10px 0;
+            font-weight: 600;
+        }
+
+        /* Custom Price Range Slider (basic) */
+        .custom-range-track {
+            height: 4px;
+            background: #ccc;
+            border-radius: 2px;
+            position: relative;
+            margin: 10px 0;
+        }
+        .custom-range-fill {
+            height: 100%;
+            background: var(--shopco-black); /* The selected range color */
+            position: absolute;
+            left: 25%; /* Example start */
+            right: 25%; /* Example end */
+            width: 50%; /* Example width */
+        }
+        .custom-range-thumb {
+            width: 15px;
+            height: 15px;
+            background: var(--shopco-black);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+        }
+        .thumb-left { left: 25%; }
+        .thumb-right { left: 75%; }
+        
+        /* Color Swatches */
+        .color-swatch {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .color-swatch.active {
+            border-color: var(--shopco-black);
+        }
+        
+        /* Size Tags */
+        .size-tag {
+            padding: 5px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+        .size-tag.active {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            border-color: var(--shopco-black);
+        }
+        
+        /* Product Card Styling */
+        .product-card-img {
+            background-color: var(--shopco-gray);
+            min-height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+        }
+        .product-card-title {
+            font-weight: 500;
+        }
+        .product-card-price {
+            font-weight: 600;
+            color: var(--shopco-black);
+        }
+        .product-card-old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-weight: 400;
+            margin-right: 5px;
+        }
+        .product-card-discount {
+            color: var(--shopco-red);
+            font-weight: 500;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            padding: 50px 0;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+        .newsletter-heading {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .newsletter-input {
+            border-radius: 20px;
+            padding: 10px 20px;
+            border: none;
+        }
+        .newsletter-button {
+            border-radius: 20px;
+            background-color: var(--shopco-white);
+            color: var(--shopco-black);
+            font-weight: 600;
+        }
+
+       
+
+        /* Custom Pagination */
+        .custom-pagination-link {
+            border: 1px solid #ccc;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 5px;
+            color: var(--shopco-black);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .custom-pagination-link.active {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-fluid">
+
+     <!-- top header start  -->
+            <div class="row bg-black">
+                <div class="col-sm-12 p-2 topheader">
+                    <p class="text-white">Sign up and get 20% off to your first
+                        order.<a href class="text-white"> Sign Up Now</a></p>
+                </div>
+            </div>
+            <!-- top header end  -->
+            <!-- navbar start  -->
+            <div class="row">
+                <div class="col-sm-12 p-0">
+                    <nav class="navbar navbar-expand-lg">
+                        <div class="container">
+                            <button class="navbar-toggler" type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#navbarSupportedContent"
+                                aria-controls="navbarSupportedContent"
+                                aria-expanded="false"
+                                aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            <a class="navbar-brand" href="#">SHOP.CO</a>
+                            <div class="nav-icon2">
+                                <span><i
+                                        class="fa-solid fa-magnifying-glass"></i></span>
+                                <span><i
+                                        class="fa-solid fa-cart-shopping"></i></span>
+                                <span><i
+                                        class="fa-solid fa-circle-user"></i></span>
+                            </div>
+                            <div class="collapse navbar-collapse"
+                                id="navbarSupportedContent">
+                                <div>
+                                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                                        <li class="nav-item dropdown">
+                                            <a
+                                                class="nav-link dropdown-toggle text-black"
+                                                href="#" role="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                                Shop
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="page 2.html">Casual</a></li>
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="page 4.html">T-Shirt</a></li>
+                                                <li><hr
+                                                        class="dropdown-divider"></li>
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="#">Something else
+                                                        here</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                aria-current="page"
+                                                href="#">On Sale</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                href="#">New
+                                                Arrivals</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                href="#">Brands</a>
+                                        </li>
+
+                                        <div class="search-box">
+                                            <div role="search" class="search">
+                                                <label for><i
+                                                        class="fa-solid fa-magnifying-glass"></i></label>
+                                                <input type="search"
+                                                    placeholder="Search for products.."
+                                                    class="px-5">
+                                            </div>
+                                        </div>
+                                    </ul>
+                                </div>
+
+                            </div>
+                            <div class="nav-icon">
+                                <span class="searchicon"><i
+                                        class="fa-solid fa-magnifying-glass"></i></span>
+                                <span>
+                                    <a href="page 3.html" class="text-black"><i
+                                        class="fa-solid fa-cart-shopping"></i></a></span>
+                                <span><i
+                                        class="fa-solid fa-circle-user"></i></span>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <!-- navbar end  -->
+
+    
+
+    <div class="container-xl my-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#" class="text-dark text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Casual</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-3 d-none d-lg-block">
+                <h3 class="fw-bold">Filters</h3>
+                <hr>
+
+                <div class="filter-card">
+                    <div class="filter-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#filterCategory">
+                        Category <i class="bi bi-chevron-up"></i>
+                    </div>
+                    <div class="collapse show" id="filterCategory">
+                        <ul class="list-unstyled">
+                            <li class="d-flex justify-content-between align-items-center py-1">T-shirts <i class="bi bi-chevron-right"></i></li>
+                            <li class="d-flex justify-content-between align-items-center py-1">Shorts <i class="bi bi-chevron-right"></i></li>
+                            <li class="d-flex justify-content-between align-items-center py-1">Jeans <i class="bi bi-chevron-right"></i></li>
+                            <li class="d-flex justify-content-between align-items-center py-1">Jacket <i class="bi bi-chevron-right"></i></li>
+                            <li class="d-flex justify-content-between align-items-center py-1">Ankle <i class="bi bi-chevron-right"></i></li>
+                            <li class="d-flex justify-content-between align-items-center py-1">Polo <i class="bi bi-chevron-right"></i></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="filter-card">
+                    <div class="filter-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#filterPrice">
+                        Price <i class="bi bi-chevron-up"></i>
+                    </div>
+                    <div class="collapse show" id="filterPrice">
+                        <div class="custom-range-track">
+                            <div class="custom-range-fill" style="left: 20%; width: 50%;"></div>
+                            <div class="custom-range-thumb thumb-left" style="left: 20%;"></div>
+                            <div class="custom-range-thumb thumb-right" style="left: 70%;"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-2">
+                            <span>$50</span>
+                            <span>$200</span>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="filter-card">
+                    <div class="filter-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#filterColors">
+                        Colors <i class="bi bi-chevron-up"></i>
+                    </div>
+                    <div class="collapse show" id="filterColors">
+                        <div class="d-flex flex-wrap">
+                            <span class="color-swatch" style="background-color: #000;" title="Black"></span>
+                            <span class="color-swatch active" style="background-color: #f00;" title="Red"></span>
+                            <span class="color-swatch" style="background-color: #00f;" title="Blue"></span>
+                            <span class="color-swatch" style="background-color: #0f0;" title="Green"></span>
+                            <span class="color-swatch" style="background-color: #fff; border: 1px solid #ccc;" title="White"></span>
+                            <span class="color-swatch" style="background-color: #ff0;" title="Yellow"></span>
+                            <span class="color-swatch" style="background-color: #f0f;" title="Magenta"></span>
+                            <span class="color-swatch" style="background-color: #000;" title="Black"></span>
+                            <span class="color-swatch active" style="background-color: #f00;" title="Red"></span>
+                            <span class="color-swatch" style="background-color: #00f;" title="Blue"></span>
+                            <span class="color-swatch" style="background-color: #0f0;" title="Green"></span>
+                            <span class="color-swatch" style="background-color: #fff; border: 1px solid #ccc;" title="White"></span>
+                            <span class="color-swatch" style="background-color: #ff0;" title="Yellow"></span>
+                            <span class="color-swatch" style="background-color: #f0f;" title="Magenta"></span>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="filter-card">
+                    <div class="filter-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#filterSize">
+                        Size <i class="bi bi-chevron-up"></i>
+                    </div>
+                    <div class="collapse show" id="filterSize">
+                        <div class="d-flex flex-wrap">
+                            <span class="size-tag">XX-Small</span>
+                            <span class="size-tag">X-Small</span>
+                            <span class="size-tag">Small</span>
+                            <span class="size-tag active">Medium</span>
+                            <span class="size-tag">Large</span>
+                            <span class="size-tag">X-Large</span>
+                            <span class="size-tag">XX-Large</span>
+                            <span class="size-tag">3X-Large</span>
+                            <span class="size-tag">4X-Large</span>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+
+                <div class="filter-card">
+                    <div class="filter-header d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#filterDressStyle">
+                        Dress Style <i class="bi bi-chevron-up"></i>
+                    </div>
+                    <div class="collapse show" id="filterDressStyle">
+                        <ul class="list-unstyled">
+                            <li class="d-flex justify-content-between align-items-center py-1">Casual <i class="bi bi-chevron-right"></i></li>
+                            <li class="d-flex justify-content-between align-items-center py-1">Formal <i class="bi bi-chevron-right"></i></li>
+                            <li class="d-flex justify-content-between align-items-center py-1">Party <i class="bi bi-chevron-right"></i></li>
+                            <li class="d-flex justify-content-between align-items-center py-1">Gym <i class="bi bi-chevron-right"></i></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr>
+
+                <button class="btn btn-dark w-100 py-2 mt-3">Apply Filter</button>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="category-heading">Casual</h2>
+                    <div class="d-flex align-items-center">
+                        <small class="me-2 text-muted">Showing 1-10 of 100 Products</small>
+                        <small class="me-2">Sort by:</small>
+                        <select class="form-select form-select-sm border-0 fw-bold" style="width: auto;">
+                            <option selected>Most Popular</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                    
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                               <img src="/blue tshirt.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Gradient Graphic T-shirt</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                <span class="text-muted ms-1">(4.5)</span>
+                            </small>
+                            <p class="product-card-price mt-1">$145</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                                <img src="black and white tshirt.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Polo with Tipping Details</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                <span class="text-muted ms-1">(4.8)</span>
+                            </small>
+                            <p class="product-card-price mt-1">$180</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                               <img src="orange tshirt.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Black Striped T-shirt</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i>
+                                <span class="text-muted ms-1">(4.2)</span>
+                            </small>
+                            <p class="mt-1">
+                                <span class="product-card-price">$120</span>
+                                <span class="product-card-old-price">$160</span>
+                                <span class="product-card-discount">-30%</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                                <img src="tshirt with ,odel.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Skinny Fit Jeans</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                <span class="text-muted ms-1">(4.5)</span>
+                            </small>
+                            <p class="mt-1">
+                                <span class="product-card-price">$240</span>
+                                <span class="product-card-old-price">$260</span>
+                                <span class="product-card-discount">-20%</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                               <img src="tshirt back.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Checkered Shirt</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                <span class="text-muted ms-1">(4.6)</span>
+                            </small>
+                            <p class="product-card-price mt-1">$180</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                                <img src="jeans.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Sleeve Striped T-shirt</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i>
+                                <span class="text-muted ms-1">(4.5)</span>
+                            </small>
+                            <p class="mt-1">
+                                <span class="product-card-price">$130</span>
+                                <span class="product-card-old-price">$160</span>
+                                <span class="product-card-discount">-30%</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                                <img src="/tshirt back.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Vertical Striped Shirt</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                <span class="text-muted ms-1">(5.0)</span>
+                            </small>
+                            <p class="mt-1">
+                                <span class="product-card-price">$212</span>
+                                <span class="product-card-old-price">$232</span>
+                                <span class="product-card-discount">-20%</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                               <img src="blue tshirt.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Courage Graphic T-shirt</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i>
+                                <span class="text-muted ms-1">(4.0)</span>
+                            </small>
+                            <p class="product-card-price mt-1">$145</p>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="product-card">
+                            <div class="product-card-img mb-2">
+                                <img src="/shortss.png" alt="" width="100%" height="200">
+                            </div>
+                            <p class="mb-1 product-card-title">Loose Fit Bermuda Shorts</p>
+                            <small class="text-warning">
+                                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i>
+                                <span class="text-muted ms-1">(3.0)</span>
+                            </small>
+                            <p class="product-card-price mt-1">$80</p>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="d-flex justify-content-center mt-5">
+                    <ul class="pagination">
+                        <li class="page-item disabled me-4">
+                            <a class="text-dark text-decoration-none d-flex align-items-center" href="#"><i class="bi bi-arrow-left me-2"></i> Previous</a>
+                        </li>
+                        <li class="page-item"><a class="custom-pagination-link active" href="#">1</a></li>
+                        <li class="page-item"><a class="custom-pagination-link" href="#">2</a></li>
+                        <li class="page-item"><a class="custom-pagination-link" href="#">3</a></li>
+                        <li class="page-item"><a class="custom-pagination-link" href="#">4</a></li>
+                        <li class="page-item d-none d-sm-block"><a class="custom-pagination-link" href="#">5</a></li>
+                        <li class="page-item d-none d-sm-block"><a class="custom-pagination-link" href="#">6</a></li>
+                        <li class="page-item d-none d-sm-block"><a class="custom-pagination-link" href="#">...</a></li>
+                        <li class="page-item d-none d-sm-block"><a class="custom-pagination-link" href="#">10</a></li>
+                        <li class="page-item ms-4">
+                            <a class="text-dark text-decoration-none d-flex align-items-center" href="#">Next <i class="bi bi-arrow-right ms-2"></i></a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+              <div class="row" style="background-color: #f0f0f0; margin-top: 150px;">
+                <div class="col-sm-12 p-2 d-flex justify-content-center">
+                    
+                    <div class="footer-form py-4 px-5">
+                            <div class="text-white"><h1>STAY UPTO DATE ABOUT <br> OUR LATEST OFFERS</h1></div>
+
+                            <div class="from">
+                                <form action="" class="d-flex flex-column row-gap-3">
+                                    <div class="emailinput">
+                                        <label for=""><i class="fa-solid fa-envelope"></i></label>
+                                   <input type="text" class="px-5" placeholder="Enter Your Email Address" >
+                                   </div>
+                                   <button class="button">Subscribe to Newsletter</button>
+                                </form>
+                            </div>
+                    </div>
+                    
+                </div>
+              </div>
+
+              <div class="row pt-3 d-flex justify-content-center" style="background-color: #f0f0f0;">
+                <div class="col-sm-11 footer-links border-bottom pb-4 d-flex column-gap-3">
+                <div class="col-sm-3">
+                    <h1 class="navbar-brand">SHOP.CO</h1>
+                    <p class="text-secondary">Lorem, ipsum dolor sit amet consec tetur adipisicing elit. Ex repudiandae totam reiciendis nemo! Impedi.</p>
+                    <div class="socialmedia-link-box mt-5">
+                        <div class="socialmedia-link"><i class="fa-brands fa-twitter"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-facebook-f"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-github"></i></div>
+                    </div>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">COMPANY</p>
+                    <p><a href="" class="text-secondary text-decoration-none">About</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Features</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Works</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Career</a></p>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">HELP</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Customer Support</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Delivery Details</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Terms and Conditions</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Privacy Policy</a></p>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">F&Q</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Account</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Manage Daliveries</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Orders</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Payments</a></p>
+                </div>
+
+                <div class="col-sm-2">
+                    <p class="text-black fw-medium">RESOURCES</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Free eBooks</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Development Tutorials</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">How to - Blog</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Youtube Playlist</a></p>
+                </div>
+                
+            </div>
+              </div>
+
+              <div class="row d-flex justify-content-center" style="background-color: #f0f0f0;">
+                <div class="col-sm-11">
+                    <div class="bottom-footer mt-3 mb-4">
+                        <div class="mt-1">Shop.co &copy; 2025 - 2025, All Right Reserved</div>
+
+                        <div>
+                            <span> <img src="visa.png" alt=""></span>
+                            <span> <img src="mastercard.png" alt=""></span>
+                            <span> <img src="paypaal.png" alt=""></span>
+                            <span> <img src="ipay.png" alt=""></span>
+                            <span> <img src="gpay.png" alt=""></span>
+                        </div>
+                    </div>
+                </div>
+              </div>
+              <!-- footer end  -->
+
+</div>
+   
+
+   
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

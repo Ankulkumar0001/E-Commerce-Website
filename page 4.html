@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONE LIFE GRAPHIC T-SHIRT - SHOP.CO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+     <link rel="stylesheet" href="index.css">
+     <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* Custom CSS to match the design */
+        :root {
+            --shopco-black: #000000;
+            --shopco-gray-light: #f0f0f0;
+            --shopco-gray-dark: #333333;
+            --shopco-red: #dc3545; /* Bootstrap red for discount/sale */
+            --shopco-green: #28a745; /* Example green for success/positive feedback */
+            --shopco-white: #ffffff;
+            --shopco-border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background-color: var(--shopco-white);
+        }
+
+      
+
+        /* Product Gallery */
+        .main-product-image-container {
+            background-color: var(--shopco-gray-light);
+            min-height: 450px; /* Adjust as needed */
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* For placeholder image */
+        }
+        .thumbnail-img-container {
+            background-color: var(--shopco-gray-light);
+            height: 100px;
+            width: 100px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            overflow: hidden; /* For placeholder image */
+        }
+        .thumbnail-img-container.active {
+            border-color: var(--shopco-black);
+        }
+
+        /* Product Details */
+        .product-title {
+            font-weight: 700;
+            font-size: 2.5rem;
+        }
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--shopco-black);
+        }
+        .product-old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-weight: 500;
+            font-size: 1.4rem;
+        }
+        .discount-badge {
+            background-color: var(--shopco-red);
+            color: var(--shopco-white);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        .product-description {
+            color: var(--shopco-gray-dark);
+        }
+
+        /* Choose Size/Color */
+        .size-option, .color-option {
+            border: 1px solid var(--shopco-border-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+        }
+        .size-option.active, .color-option.active {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            border-color: var(--shopco-black);
+        }
+
+        /* Quantity and Add to Cart */
+        .quantity-control-details {
+            border: 1px solid var(--shopco-border-color);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            height: 50px;
+            min-width: 150px;
+        }
+        .qty-btn-details {
+            background: none;
+            border: none;
+            padding: 0 15px;
+            font-size: 1.5rem;
+            color: var(--shopco-gray-dark);
+        }
+        .qty-input-details {
+            width: 50px;
+            text-align: center;
+            border: none;
+            background: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .add-to-cart-btn {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            border-radius: 20px;
+            font-weight: 600;
+            padding: 12px 30px;
+            border: none;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .add-to-cart-btn:hover {
+            background-color: var(--shopco-gray-dark);
+        }
+
+        /* Tabs (Product Details, Rating & Reviews, FAQs) */
+        .nav-tabs .nav-link {
+            color: var(--shopco-gray-dark);
+            border: none;
+            border-bottom: 2px solid transparent;
+            font-weight: 600;
+            padding-bottom: 15px;
+            margin-right: 20px;
+        }
+        .nav-tabs .nav-link.active {
+            color: var(--shopco-black);
+            border-bottom-color: var(--shopco-black);
+            background-color: transparent;
+        }
+        .nav-tabs {
+            border-bottom: 1px solid var(--shopco-border-color);
+        }
+
+        /* Review Section */
+        .review-card {
+            border: 1px solid var(--shopco-border-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .reviewer-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .review-date {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        .rating-stars {
+            color: #ffc107; /* Bootstrap yellow for stars */
+            font-size: 1rem;
+        }
+        .review-description {
+            color: var(--shopco-gray-dark);
+        }
+        .write-review-btn {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            border-radius: 20px;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+        .all-reviews-btn {
+            border: 1px solid var(--shopco-border-color);
+            color: var(--shopco-black);
+            border-radius: 20px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            border-bottom: 1px solid var(--shopco-border-color);
+            padding-top: 15px;
+            padding-bottom: 15px;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: var(--shopco-black);
+            cursor: pointer;
+        }
+        .faq-answer {
+            color: var(--shopco-gray-dark);
+        }
+        .accordion-button:not(.collapsed) {
+            color: var(--shopco-black);
+            background-color: var(--shopco-white);
+            box-shadow: none;
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: transparent;
+        }
+        .accordion-button {
+            padding: 0;
+            font-weight: 600;
+            color: var(--shopco-black);
+        }
+        .accordion-item {
+            border: none;
+        }
+        .accordion-body {
+            padding-left: 0;
+            padding-right: 0;
+            color: var(--shopco-gray-dark);
+        }
+
+        /* You Might Also Like Section (similar to product cards from category page) */
+        .ymal-product-card-img {
+            background-color: var(--shopco-gray-light);
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .ymal-product-card-title {
+            font-weight: 500;
+        }
+        .ymal-product-card-price {
+            font-weight: 600;
+            color: var(--shopco-black);
+        }
+        .ymal-product-card-old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-weight: 400;
+            margin-right: 5px;
+        }
+        .ymal-product-card-discount {
+            color: var(--shopco-red);
+            font-weight: 500;
+        }
+
+        
+    </style>
+</head>
+    <div class="container-fluid">
+
+     <!-- top header start  -->
+            <div class="row bg-black">
+                <div class="col-sm-12 p-2 topheader">
+                    <p class="text-white">Sign up and get 20% off to your first
+                        order.<a href class="text-white"> Sign Up Now</a></p>
+                </div>
+            </div>
+            <!-- top header end  -->
+            <!-- navbar start  -->
+            <div class="row">
+                <div class="col-sm-12 p-0">
+                    <nav class="navbar navbar-expand-lg">
+                        <div class="container">
+                            <button class="navbar-toggler" type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#navbarSupportedContent"
+                                aria-controls="navbarSupportedContent"
+                                aria-expanded="false"
+                                aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            <a class="navbar-brand" href="#">SHOP.CO</a>
+                            <div class="nav-icon2">
+                                <span><i
+                                        class="fa-solid fa-magnifying-glass"></i></span>
+                                <span><i
+                                        class="fa-solid fa-cart-shopping"></i></span>
+                                <span><i
+                                        class="fa-solid fa-circle-user"></i></span>
+                            </div>
+                            <div class="collapse navbar-collapse"
+                                id="navbarSupportedContent">
+                                <div>
+                                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                                        <li class="nav-item dropdown">
+                                            <a
+                                                class="nav-link dropdown-toggle text-black"
+                                                href="#" role="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                                Shop
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="page 2.html">Casual</a></li>
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="page 4.html">T-Shirt</a></li>
+                                                <li><hr
+                                                        class="dropdown-divider"></li>
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="#">Something else
+                                                        here</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                aria-current="page"
+                                                href="#">On Sale</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                href="#">New
+                                                Arrivals</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                href="#">Brands</a>
+                                        </li>
+
+                                        <div class="search-box">
+                                            <div role="search" class="search">
+                                                <label for><i
+                                                        class="fa-solid fa-magnifying-glass"></i></label>
+                                                <input type="search"
+                                                    placeholder="Search for products.."
+                                                    class="px-5">
+                                            </div>
+                                        </div>
+                                    </ul>
+                                </div>
+
+                            </div>
+                            <div class="nav-icon">
+                                <span class="searchicon"><i
+                                        class="fa-solid fa-magnifying-glass"></i></span>
+                                <span>
+                                    <a href="page 3.html" class="text-black"><i
+                                        class="fa-solid fa-cart-shopping"></i></a></span>
+                                <span><i
+                                        class="fa-solid fa-circle-user"></i></span>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <!-- navbar end  -->
+   
+    <div class="container-xl my-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#" class="text-dark text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="#" class="text-dark text-decoration-none">Shop</a></li>
+                <li class="breadcrumb-item"><a href="#" class="text-dark text-decoration-none">Men</a></li>
+                <li class="breadcrumb-item active" aria-current="page">T-shirts</li>
+            </ol>
+        </nav>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-3">
+                        <div class="d-flex flex-column gap-3">
+                            <div class="thumbnail-img-container active">
+                                <img src="/tshirt.png" alt="" width="100%">
+                            </div>
+                            <div class="thumbnail-img-container">
+                                <img src="/tshirt back.png" width="100%" alt="">
+                            </div>
+                            <div class="thumbnail-img-container">
+                               <img src="/tshirt with ,odel.png" width="100%" alt="">
+                            </div>
+                            <div class="thumbnail-img-container">
+                                <img src="/tshirt.png" width="100%" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-9">
+                        <div class="main-product-image-container overflow-hidden">
+                            <img src="/tshirt.png" width="100%" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <h1 class="product-title">ONE LIFE GRAPHIC T-SHIRT</h1>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rating-stars me-2">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                    </div>
+                    <span class="text-muted">(145 Reviews)</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <span class="product-price me-2">$260</span>
+                    <span class="product-old-price me-2">$300</span>
+                    <span class="discount-badge">-20%</span>
+                </div>
+                <p class="product-description mb-4">
+                    This graphic t-shirt which is perfect for any occasion is crafted from a soft and breathable fabric, it offers optimum comfort and durability.
+                </p>
+                <hr>
+
+                <div class="mb-4">
+                    <p class="fw-bold mb-2">Choose Size</p>
+                    <div class="d-flex flex-wrap">
+                        <span class="size-option me-2 mb-2">Small</span>
+                        <span class="size-option me-2 mb-2 active">Medium</span>
+                        <span class="size-option me-2 mb-2">Large</span>
+                        <span class="size-option me-2 mb-2">X-Large</span>
+                        <span class="size-option mb-2">XX-Large</span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="d-flex align-items-center mt-4">
+                    <div class="quantity-control-details me-3">
+                        <button class="qty-btn-details" type="button">-</button>
+                        <input class="qty-input-details" type="number" value="1" min="1" readonly>
+                        <button class="qty-btn-details" type="button">+</button>
+                    </div>
+                    <button class="add-to-cart-btn flex-grow-1">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="my-5">
+            <ul class="nav nav-tabs justify-content-center" id="productTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="details-tab" data-bs-toggle="tab" data-bs-target="#productDetails" type="button" role="tab" aria-controls="productDetails" aria-selected="true">Product Details</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#ratingReviews" type="button" role="tab" aria-controls="ratingReviews" aria-selected="false">Rating & Reviews</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="faqs-tab" data-bs-toggle="tab" data-bs-target="#faqs" type="button" role="tab" aria-controls="faqs" aria-selected="false">FAQs</button>
+                </li>
+            </ul>
+            <div class="tab-content pt-4" id="productTabsContent">
+                <div class="tab-pane fade show active" id="productDetails" role="tabpanel" aria-labelledby="details-tab">
+                    <p class="text-muted">
+                        The One Life Graphic T-shirt is designed for both comfort and style, making it a versatile addition to any wardrobe. Crafted from 100% premium cotton, it offers a soft touch against the skin and excellent breathability, perfect for everyday wear. The durable fabric ensures longevity, maintaining its shape and vibrant graphic even after multiple washes. Featuring a modern fit, it provides a flattering silhouette without restricting movement. The exclusive "One Life" graphic is printed with eco-friendly, fade-resistant inks, showcasing a commitment to sustainable fashion. Available in a range of sizes, this t-shirt embodies a perfect blend of casual elegance and lasting quality.
+                    </p>
+                    <p class="text-muted">
+                        Care Instructions: Machine wash cold with like colors. Tumble dry low. Do not bleach. Iron on reverse side if needed.
+                    </p>
+                </div>
+                <div class="tab-pane fade" id="ratingReviews" role="tabpanel" aria-labelledby="reviews-tab">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0">All Reviews (145)</h5>
+                        <div class="d-flex">
+                            <div class="dropdown me-3">
+                                <button class="btn btn-outline-secondary dropdown-toggle rounded-pill" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                  Latest
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Highest Rated</a></li>
+                                    <li><a class="dropdown-item" href="#">Lowest Rated</a></li>
+                                </ul>
+                            </div>
+                            <button class="btn write-review-btn">Write a Review</button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="review-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <p class="reviewer-name mb-0">Samantha D.</p>
+                                        <div class="rating-stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">August 15, 2023</span>
+                                </div>
+                                <p class="review-description mb-0">
+                                    "I'm so impressed with the quality and the vibrant look of this t-shirt! It instantly became my favorite, and I always get compliments whenever I wear it."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="review-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <p class="reviewer-name mb-0">Alice M.</p>
+                                        <div class="rating-stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">August 15, 2023</span>
+                                </div>
+                                <p class="review-description mb-0">
+                                    "Absolutely love my new t-shirt! The colors are vibrant and the print is high-quality. It's super comfortable and fits perfectly. Will definitely be ordering more products from Shop.co."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="review-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <p class="reviewer-name mb-0">Ethan R.</p>
+                                        <div class="rating-stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">August 15, 2023</span>
+                                </div>
+                                <p class="review-description mb-0">
+                                    "The material is great for anyone who appreciates good clothes. The rich fabric and stylish pattern make me feel like I am a 10. I can recommend it to anyone who feels like they can't lose."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="review-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <p class="reviewer-name mb-0">Olivia P.</p>
+                                        <div class="rating-stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">August 15, 2023</span>
+                                </div>
+                                <p class="review-description mb-0">
+                                    "I absolutely love the comfort and versatility, it is an essential piece of clothing in my wardrobe. I can wear it anywhere I want, so I love wearing this."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="review-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <p class="reviewer-name mb-0">Liam K.</p>
+                                        <div class="rating-stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">August 15, 2023</span>
+                                </div>
+                                <p class="review-description mb-0">
+                                    "This shirt is a fantastic value! The quality is great, it's comfortable, and the design appeals to me. I'm definitely buying more from Shop.co, and I'd recommend it to my friends."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="review-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <p class="reviewer-name mb-0">Isabella G.</p>
+                                        <div class="rating-stars">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                        </div>
+                                    </div>
+                                    <span class="review-date">August 15, 2023</span>
+                                </div>
+                                <p class="review-description mb-0">
+                                    "The fantastic details and thoughtful layout of the design make this shirt a true masterpiece."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button class="btn all-reviews-btn">Load More Reviews</button>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="faqs" role="tabpanel" aria-labelledby="faqs-tab">
+                    <div class="accordion accordion-flush" id="faqAccordion">
+                        <div class="accordion-item faq-item">
+                          <h2 class="accordion-header" id="flush-headingOne">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                                What materials are used for the t-shirt?
+                            </button>
+                          </h2>
+                          <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body faq-answer">
+                                The "One Life Graphic T-shirt" is made from 100% premium, ethically sourced cotton, ensuring maximum comfort and durability.
+                            </div>
+                          </div>
+                        </div>
+                        <div class="accordion-item faq-item">
+                          <h2 class="accordion-header" id="flush-headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                                How do I care for my graphic t-shirt?
+                            </button>
+                          </h2>
+                          <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body faq-answer">
+                                We recommend machine washing cold with like colors and tumbling dry on low. Avoid bleaching and iron on the reverse side to protect the graphic print.
+                            </div>
+                          </div>
+                        </div>
+                        <div class="accordion-item faq-item">
+                            <h2 class="accordion-header" id="flush-headingThree">
+                              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                                What is the return policy for this item?
+                              </button>
+                            </h2>
+                            <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#faqAccordion">
+                              <div class="accordion-body faq-answer">
+                                  You can return unworn and unwashed items within 30 days of purchase with the original tags attached. Please see our full return policy for more details.
+                              </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-item">
+                            <h2 class="accordion-header" id="flush-headingFour">
+                              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+                                Is this t-shirt available in other colors?
+                              </button>
+                            </h2>
+                            <div id="flush-collapseFour" class="accordion-collapse collapse" aria-labelledby="flush-headingFour" data-bs-parent="#faqAccordion">
+                              <div class="accordion-body faq-answer">
+                                  Currently, the "One Life Graphic T-shirt" is available in the color shown. We periodically update our inventory with new colors and designs, so please check back often!
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 text-center">
+            <h3 class="fw-bold mb-4">YOU MIGHT ALSO LIKE</h3>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <div class="col">
+                    <div class="ymal-product-card-img overflow-hidden">
+                        <img src="/blue tshirt.png" alt="" width="100%">
+                    </div>
+                    <p class="mb-1 ymal-product-card-title">Polo with Contrast Trims</p>
+                    <small class="text-warning">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                        <span class="text-muted ms-1">(4.8)</span>
+                    </small>
+                    <p class="mt-1">
+                        <span class="ymal-product-card-price">$212</span>
+                        <span class="ymal-product-card-old-price">$232</span>
+                        <span class="ymal-product-card-discount">-20%</span>
+                    </p>
+                </div>
+                <div class="col">
+                    <div class="ymal-product-card-img overflow-hidden">
+                        <img src="/white tshirt.png" alt="" width="100%">
+                    </div>
+                    <p class="mb-1 ymal-product-card-title">Gradient Graphic T-shirt</p>
+                    <small class="text-warning">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                        <span class="text-muted ms-1">(4.5)</span>
+                    </small>
+                    <p class="ymal-product-card-price mt-1">$145</p>
+                </div>
+                <div class="col">
+                    <div class="ymal-product-card-img overflow-hidden">
+                        <img src="orange tshirt.png" alt="" width="100%">
+                    </div>
+                    <p class="mb-1 ymal-product-card-title">Polo with Tipping Details</p>
+                    <small class="text-warning">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                        <span class="text-muted ms-1">(4.8)</span>
+                    </small>
+                    <p class="ymal-product-card-price mt-1">$180</p>
+                </div>
+                <div class="col">
+                    <div class="ymal-product-card-img overflow-hidden">
+                        <img src="black and white tshirt.png" alt="" width="100%">
+                    </div>
+                    <p class="mb-1 ymal-product-card-title">Black Striped T-shirt</p>
+                    <small class="text-warning">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                        <i class="bi bi-star"></i>
+                        <span class="text-muted ms-1">(4.2)</span>
+                    </small>
+                    <p class="mt-1">
+                        <span class="ymal-product-card-price">$120</span>
+                        <span class="ymal-product-card-old-price">$160</span>
+                        <span class="ymal-product-card-discount">-30%</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- footer -->
+              <div class="row" style="background-color: #f0f0f0; margin-top: 150px;">
+                <div class="col-sm-12 p-2 d-flex justify-content-center">
+                    
+                    <div class="footer-form py-4 px-5">
+                            <div class="text-white"><h1>STAY UPTO DATE ABOUT <br> OUR LATEST OFFERS</h1></div>
+
+                            <div class="from">
+                                <form action="" class="d-flex flex-column row-gap-3">
+                                    <div class="emailinput">
+                                        <label for=""><i class="fa-solid fa-envelope"></i></label>
+                                   <input type="text" class="px-5" placeholder="Enter Your Email Address" >
+                                   </div>
+                                   <button class="button">Subscribe to Newsletter</button>
+                                </form>
+                            </div>
+                    </div>
+                    
+                </div>
+              </div>
+
+              <div class="row pt-3 d-flex justify-content-center" style="background-color: #f0f0f0;">
+                <div class="col-sm-11 footer-links border-bottom pb-4 d-flex column-gap-3">
+                <div class="col-sm-3">
+                    <h1 class="navbar-brand">SHOP.CO</h1>
+                    <p class="text-secondary">Lorem, ipsum dolor sit amet consec tetur adipisicing elit. Ex repudiandae totam reiciendis nemo! Impedi.</p>
+                    <div class="socialmedia-link-box mt-5">
+                        <div class="socialmedia-link"><i class="fa-brands fa-twitter"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-facebook-f"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-github"></i></div>
+                    </div>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">COMPANY</p>
+                    <p><a href="" class="text-secondary text-decoration-none">About</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Features</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Works</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Career</a></p>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">HELP</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Customer Support</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Delivery Details</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Terms and Conditions</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Privacy Policy</a></p>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">F&Q</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Account</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Manage Daliveries</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Orders</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Payments</a></p>
+                </div>
+
+                <div class="col-sm-2">
+                    <p class="text-black fw-medium">RESOURCES</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Free eBooks</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Development Tutorials</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">How to - Blog</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Youtube Playlist</a></p>
+                </div>
+                
+            </div>
+              </div>
+
+              <div class="row d-flex justify-content-center" style="background-color: #f0f0f0;">
+                <div class="col-sm-11">
+                    <div class="bottom-footer mt-3 mb-4">
+                        <div class="mt-1">Shop.co &copy; 2025 - 2025, All Right Reserved</div>
+
+                        <div>
+                            <span> <img src="visa.png" alt=""></span>
+                            <span> <img src="mastercard.png" alt=""></span>
+                            <span> <img src="paypaal.png" alt=""></span>
+                            <span> <img src="ipay.png" alt=""></span>
+                            <span> <img src="gpay.png" alt=""></span>
+                        </div>
+                    </div>
+                </div>
+              </div>
+              <!-- footer end  -->
+            </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - SHOP.CO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+     <link rel="stylesheet" href="index.css">
+     <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Custom CSS to match the design */
+        :root {
+            --shopco-black: #000000;
+            --shopco-gray-light: #f0f0f0;
+            --shopco-gray-dark: #333333;
+            --shopco-red: #dc3545; /* Bootstrap red for the discount/delete icon */
+            --shopco-white: #ffffff;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            background-color: var(--shopco-white);
+        }
+
+        /* Top Banner Style */
+        .top-banner {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            font-size: 0.8rem;
+        }
+
+       
+
+        /* Cart Page Title */
+        .cart-title {
+            font-weight: 900;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* Cart Item Styling */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            background-color: var(--shopco-gray-light);
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        .item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .item-price {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Quantity Controls */
+        .quantity-control {
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            height: 40px;
+            margin-left: auto; /* Push to the right on cart items */
+        }
+        .qty-btn {
+            background: none;
+            border: none;
+            padding: 0 10px;
+            font-size: 1.2rem;
+            color: var(--shopco-gray-dark);
+        }
+        .qty-input {
+            width: 40px;
+            text-align: center;
+            border: none;
+            background: none;
+            font-weight: 600;
+        }
+
+        /* Order Summary Panel */
+        .order-summary {
+            background-color: var(--shopco-gray-light);
+            padding: 25px;
+            border-radius: 10px;
+        }
+        .order-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        .order-row.total {
+            font-weight: 700;
+            border-top: 1px solid #ccc;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 1.3rem;
+        }
+        .discount-text {
+            color: var(--shopco-red);
+            font-weight: 600;
+        }
+        
+        /* Promo Code and Checkout Button */
+        .promo-input {
+            border-radius: 20px 0 0 20px;
+            border: none;
+            padding: 10px 15px;
+            background-color: var(--shopco-white);
+        }
+        .promo-apply-btn {
+            border-radius: 0 20px 20px 0;
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            font-weight: 600;
+        }
+        .checkout-btn {
+            background-color: var(--shopco-black);
+            color: var(--shopco-white);
+            border-radius: 20px;
+            font-weight: 600;
+            padding: 10px 0;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+       
+       
+        
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+
+    <!-- top header start  -->
+            <div class="row bg-black">
+                <div class="col-sm-12 p-2 topheader">
+                    <p class="text-white">Sign up and get 20% off to your first
+                        order.<a href class="text-white"> Sign Up Now</a></p>
+                </div>
+            </div>
+            <!-- top header end  -->
+            <!-- navbar start  -->
+            <div class="row">
+                <div class="col-sm-12 p-0">
+                    <nav class="navbar navbar-expand-lg">
+                        <div class="container">
+                            <button class="navbar-toggler" type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#navbarSupportedContent"
+                                aria-controls="navbarSupportedContent"
+                                aria-expanded="false"
+                                aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                            </button>
+                            <a class="navbar-brand" href="#">SHOP.CO</a>
+                            <div class="nav-icon2">
+                                <span><i
+                                        class="fa-solid fa-magnifying-glass"></i></span>
+                                <span><i
+                                        class="fa-solid fa-cart-shopping"></i></span>
+                                <span><i
+                                        class="fa-solid fa-circle-user"></i></span>
+                            </div>
+                            <div class="collapse navbar-collapse"
+                                id="navbarSupportedContent">
+                                <div>
+                                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                                        <li class="nav-item dropdown">
+                                            <a
+                                                class="nav-link dropdown-toggle text-black"
+                                                href="#" role="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                                Shop
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="page 2.html">Casual</a></li>
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="page 4.html">T-Shirt</a></li>
+                                                <li><hr
+                                                        class="dropdown-divider"></li>
+                                                <li><a
+                                                        class="dropdown-item text-black"
+                                                        href="#">Something else
+                                                        here</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                aria-current="page"
+                                                href="#">On Sale</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                href="#">New
+                                                Arrivals</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link text-black"
+                                                href="#">Brands</a>
+                                        </li>
+
+                                        <div class="search-box">
+                                            <div role="search" class="search">
+                                                <label for><i
+                                                        class="fa-solid fa-magnifying-glass"></i></label>
+                                                <input type="search"
+                                                    placeholder="Search for products.."
+                                                    class="px-5">
+                                            </div>
+                                        </div>
+                                    </ul>
+                                </div>
+
+                            </div>
+                            <div class="nav-icon">
+                                <span class="searchicon"><i
+                                        class="fa-solid fa-magnifying-glass"></i></span>
+                                <span>
+                                    <a href="page 3.html" class="text-black"><i
+                                        class="fa-solid fa-cart-shopping"></i></a></span>
+                                <span><i
+                                        class="fa-solid fa-circle-user"></i></span>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+            </div>
+            <!-- navbar end  -->
+
+    <div class="container-xl my-5">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#" class="text-dark text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Cart</li>
+            </ol>
+        </nav>
+
+        <h1 class="cart-title">YOUR CART</h1>
+
+        <div class="row">
+            <div class="col-lg-8">
+                
+                <div class="cart-item">
+                    <div class="cart-item-img overflow-hidden">
+                        <img src="/blue tshirt.png" alt="" width="100%">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="item-name mb-1">Gradient Graphic T-shirt</p>
+                                <small class="text-muted d-block">Size: Large</small>
+                                <small class="text-muted d-block">Color: White</small>
+                            </div>
+                            <i class="bi bi-trash text-danger" role="button"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="item-price">$145</span>
+                            <div class="quantity-control">
+                                <button class="qty-btn" type="button">-</button>
+                                <input class="qty-input" type="number" value="1" min="1" readonly>
+                                <button class="qty-btn" type="button">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-item">
+                    <div class="cart-item-img overflow-hidden">
+                        <img src="white tshirt.png" alt="" width="100%">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="item-name mb-1">Checkered Shirt</p>
+                                <small class="text-muted d-block">Size: Medium</small>
+                                <small class="text-muted d-block">Color: Red</small>
+                            </div>
+                            <i class="bi bi-trash text-danger" role="button"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="item-price">$180</span>
+                            <div class="quantity-control">
+                                <button class="qty-btn" type="button">-</button>
+                                <input class="qty-input" type="number" value="1" min="1" readonly>
+                                <button class="qty-btn" type="button">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-item border-bottom-0 mb-0 pb-0">
+                    <div class="cart-item-img overflow-hidden">
+                       <img src="black and white tshirt.png" alt="" width="100%">
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="item-name mb-1">Skinny Fit Jeans</p>
+                                <small class="text-muted d-block">Size: Large</small>
+                                <small class="text-muted d-block">Color: Blue</small>
+                            </div>
+                            <i class="bi bi-trash text-danger" role="button"></i>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="item-price">$240</span>
+                            <div class="quantity-control">
+                                <button class="qty-btn" type="button">-</button>
+                                <input class="qty-input" type="number" value="1" min="1" readonly>
+                                <button class="qty-btn" type="button">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 mt-5 mt-lg-0">
+                <div class="order-summary">
+                    <h5 class="fw-bold mb-4">Order Summary</h5>
+                    
+                    <div class="order-row">
+                        <span>Subtotal</span>
+                        <span>$565</span>
+                    </div>
+                    
+                    <div class="order-row">
+                        <span>Discount (-20%)</span>
+                        <span class="discount-text">-$113</span>
+                    </div>
+                    
+                    <div class="order-row mb-4">
+                        <span>Delivery Fee</span>
+                        <span>$15</span>
+                    </div>
+                    
+                    <div class="order-row total">
+                        <span>Total</span>
+                        <span>$467</span>
+                    </div>
+
+                    <div class="input-group my-4">
+                        <input type="text" class="form-control promo-input" placeholder="Add promo code" aria-label="Promo code">
+                        <button class="btn promo-apply-btn px-4" type="button">Apply</button>
+                    </div>
+
+                    <button class="btn checkout-btn">Go to Checkout <i class="bi bi-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+              <div class="row" style="background-color: #f0f0f0; margin-top: 150px;">
+                <div class="col-sm-12 p-2 d-flex justify-content-center">
+                    
+                    <div class="footer-form py-4 px-5">
+                            <div class="text-white"><h1>STAY UPTO DATE ABOUT <br> OUR LATEST OFFERS</h1></div>
+
+                            <div class="from">
+                                <form action="" class="d-flex flex-column row-gap-3">
+                                    <div class="emailinput">
+                                        <label for=""><i class="fa-solid fa-envelope"></i></label>
+                                   <input type="text" class="px-5" placeholder="Enter Your Email Address" >
+                                   </div>
+                                   <button class="button">Subscribe to Newsletter</button>
+                                </form>
+                            </div>
+                    </div>
+                    
+                </div>
+              </div>
+
+              <div class="row pt-3 d-flex justify-content-center" style="background-color: #f0f0f0;">
+                <div class="col-sm-11 footer-links border-bottom pb-4 d-flex column-gap-3">
+                <div class="col-sm-3">
+                    <h1 class="navbar-brand">SHOP.CO</h1>
+                    <p class="text-secondary">Lorem, ipsum dolor sit amet consec tetur adipisicing elit. Ex repudiandae totam reiciendis nemo! Impedi.</p>
+                    <div class="socialmedia-link-box mt-5">
+                        <div class="socialmedia-link"><i class="fa-brands fa-twitter"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-facebook-f"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="socialmedia-link"><i class="fa-brands fa-github"></i></div>
+                    </div>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">COMPANY</p>
+                    <p><a href="" class="text-secondary text-decoration-none">About</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Features</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Works</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Career</a></p>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">HELP</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Customer Support</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Delivery Details</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Terms and Conditions</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Privacy Policy</a></p>
+                </div>
+
+                <div class="col-sm-2 text-secondary">
+                    <p class="text-black fw-medium">F&Q</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Account</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Manage Daliveries</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Orders</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Payments</a></p>
+                </div>
+
+                <div class="col-sm-2">
+                    <p class="text-black fw-medium">RESOURCES</p>
+                    <p><a href="" class="text-secondary text-decoration-none">Free eBooks</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Development Tutorials</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">How to - Blog</a></p>
+                    <p><a href="" class="text-secondary text-decoration-none">Youtube Playlist</a></p>
+                </div>
+                
+            </div>
+              </div>
+
+              <div class="row d-flex justify-content-center" style="background-color: #f0f0f0;">
+                <div class="col-sm-11">
+                    <div class="bottom-footer mt-3 mb-4">
+                        <div class="mt-1">Shop.co &copy; 2025 - 2025, All Right Reserved</div>
+
+                        <div>
+                            <span> <img src="visa.png" alt=""></span>
+                            <span> <img src="mastercard.png" alt=""></span>
+                            <span> <img src="paypaal.png" alt=""></span>
+                            <span> <img src="ipay.png" alt=""></span>
+                            <span> <img src="gpay.png" alt=""></span>
+                        </div>
+                    </div>
+                </div>
+              </div>
+              <!-- footer end  -->
+    
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
+```
